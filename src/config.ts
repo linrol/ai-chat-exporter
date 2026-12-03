@@ -16,23 +16,21 @@ import type { ExportFormatMeta } from './types';
 export const APP_CONFIG = {
   APP_NAME: 'ChatVault',
   VERSION: '1.0.0',
-  HOMEPAGE_URL: 'https://export.linrol.eu.org',
-  PRIVACY_POLICY_URL: 'https://export.linrol.eu.org/privacy',
+  HOMEPAGE_URL: 'https://linrol.github.io/ai-chat-exporter/',
+  PRIVACY_POLICY_URL: 'https://linrol.github.io/ai-chat-exporter/privacy.html',
 
   // Live Cloudflare Worker Creem License Proxy (holds Creem API key securely server-side)
   // Exposes POST /activate { key, instance_name } and POST /validate { key, instance_id }
   CREEM_PROXY_BASE_URL: 'https://mac-license.linrol.workers.dev',
 
-  // Creem Checkout URL (replace with your live ChatVault Pro checkout link)
-  CREEM_CHECKOUT_URL: 'https://www.creem.io/payment/prod_REPLACE_WITH_CHATVAULT_PRODUCT',
+  // Live Creem Checkout URL (ChatVault Pro Lifetime License - $12)
+  CREEM_CHECKOUT_URL: 'https://www.creem.io/product/prod_16nE0ca7k5Xw0XUjzz10w5',
 
-  // Optional Creem Product ID guard:
-  // When non-empty, license activation/validation requires the returned product ID to match,
-  // preventing cross-product unlocks from other products sharing the same Creem account/proxy.
-  EXPECTED_PRODUCT_ID: '',
+  // Creem Product ID guard so licenses from other apps cannot cross-unlock ChatVault
+  EXPECTED_PRODUCT_ID: 'prod_16nE0ca7k5Xw0XUjzz10w5',
 
-  // Local development test key so you can test Pro features immediately before wiring Creem
-  ALLOW_DEV_TEST_KEY: true,
+  // Production build: dev test key disabled
+  ALLOW_DEV_TEST_KEY: false,
   DEV_TEST_LICENSE_KEYS: ['DEV-PRO-TEST-2026'],
 
   // Re-validate active Creem licenses every 24 hours
