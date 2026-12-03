@@ -3,7 +3,7 @@
   "name": "ChatVault — AI Chat Exporter & Organizer",
   "short_name": "ChatVault",
   "version": "1.0.0",
-  "description": "Export ChatGPT, Claude & Gemini chats to Markdown, PDF, HTML, Obsidian & JSON. Organize saved chats with local folders, tags & search.",
+  "description": "Export ChatGPT, Claude & Gemini chats to Markdown, PDF, HTML & Obsidian. Organize saved chats with local folders & search.",
   "homepage_url": "https://export.linrol.eu.org",
   "icons": {
     "16": "icons/icon16.png",
