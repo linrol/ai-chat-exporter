@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatVault — Print-Ready PDF View</title>
+  <link rel="stylesheet" href="./src/print/print.css" />
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <strong class="brand">ChatVault PDF Studio</strong>
+      <label class="toggle"><input type="checkbox" id="optHeader" checked /> Header</label>
+      <label class="toggle"><input type="checkbox" id="optFooter" checked /> Footer</label>
+      <label class="toggle"><input type="checkbox" id="optTimestamps" /> Turn # / Time</label>
+      <select id="optTheme" class="select" aria-label="Paper Theme">
+        <option value="light">Clean White</option>
+        <option value="sepia">Warm Editorial</option>
+      </select>
+      <select id="optSize" class="select" aria-label="Font Size">
+        <option value="13px">Compact</option>
+        <option value="14.5px" selected>Standard</option>
+        <option value="16px">Comfortable</option>
+      </select>
+    </div>
+    <div class="toolbar-right">
+      <button type="button" id="printBtn" class="print-btn">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <main id="sheet" class="sheet">
+    <div class="loading">Loading conversation for print...</div>
+  </main>
+
+  <script type="module" src="./src/print/print.ts"></script>
+</body>
+</html>

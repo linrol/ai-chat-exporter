@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "ChatVault — AI Chat Exporter & Organizer",
+  "short_name": "ChatVault",
+  "version": "1.0.0",
+  "description": "Export ChatGPT, Claude & Gemini chats to Markdown, PDF, HTML, Obsidian & JSON. Organize saved chats with local folders, tags & search.",
+  "homepage_url": "https://export.linrol.eu.org",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "ChatVault — Export & Organize AI Chats",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://mac-license.linrol.workers.dev/*"
+  ]
+}

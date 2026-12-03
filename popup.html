@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatVault — AI Chat Exporter &amp; Organizer</title>
+  <link rel="stylesheet" href="./src/popup/popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icons/icon48.png" alt="ChatVault" class="brand-icon" />
+        <div>
+          <div class="brand-name">ChatVault</div>
+          <div class="brand-sub">100% Local AI Chat Exporter</div>
+        </div>
+      </div>
+      <button type="button" id="tierBadgeBtn" class="tier-btn">
+        <span id="tierBadgeText">Free · Upgrade</span>
+      </button>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="export" role="tab" aria-selected="true">
+        Export Chat
+      </button>
+      <button type="button" class="tab" data-tab="library" role="tab" aria-selected="false">
+        Saved Library <span id="libraryCount" class="pill-count">0</span>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- EXPORT TAB -->
+    <section id="tabExport" class="panel active">
+      <div id="activeChatCard" class="chat-card">
+        <div class="chat-card-loading">Detecting active AI conversation...</div>
+      </div>
+
+      <div id="exportWorkspace" class="hidden">
+        <div class="card-block">
+          <div class="block-title">Save to Local Library</div>
+          <div class="save-row">
+            <select id="saveFolderSelect" class="input select-sm" aria-label="Choose folder"></select>
+            <button type="button" id="saveChatBtn" class="btn btn-primary btn-sm">★ Save</button>
+          </div>
+          <div class="tags-row">
+            <input
+              type="text"
+              id="saveTagsInput"
+              class="input input-sm"
+              placeholder="Tags (comma-separated, Pro)"
+            />
+            <span id="tagsProBadge" class="pro-badge">PRO</span>
+          </div>
+        </div>
+
+        <div class="card-block">
+          <div class="block-title">Free Export Formats</div>
+          <div id="freeFormatsGrid" class="format-grid"></div>
+        </div>
+
+        <div class="card-block">
+          <div class="block-head-row">
+            <span class="block-title">Pro Export Formats</span>
+            <span id="proSectionHint" class="hint-link">Unlock Pro →</span>
+          </div>
+          <div id="proFormatsGrid" class="format-grid"></div>
+        </div>
+      </div>
+
+      <div class="card-block prefs-block">
+        <div class="block-title">Preferences</div>
+        <label class="check-row">
+          <input type="checkbox" id="prefWidget" />
+          <span>Show floating export button on ChatGPT, Claude &amp; Gemini</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="prefHeader" />
+          <span>Include metadata header (title, platform, source URL)</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="prefTimestamps" />
+          <span>Include turn numbers &amp; timestamps where available</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- LIBRARY TAB -->
+    <section id="tabLibrary" class="panel">
+      <div class="search-wrap">
+        <input
+          type="search"
+          id="librarySearch"
+          class="input search-input"
+          placeholder="Search titles, tags &amp; full chat content..."
+        />
+        <span id="searchProBadge" class="pro-badge search-pro-badge">PRO</span>
+      </div>
+
+      <div class="folders-bar">
+        <div id="folderChips" class="chips-scroll"></div>
+        <button type="button" id="addFolderBtn" class="chip chip-add">+ Folder</button>
+      </div>
+
+      <div id="newFolderForm" class="new-folder-form hidden">
+        <input type="text" id="newFolderName" class="input input-sm" placeholder="Folder name..." maxlength="32" />
+        <button type="button" id="confirmFolderBtn" class="btn btn-primary btn-sm">Add</button>
+        <button type="button" id="cancelFolderBtn" class="btn btn-ghost btn-sm">Cancel</button>
+      </div>
+
+      <div class="platform-filters">
+        <button type="button" class="filter-pill active" data-platform="all">All</button>
+        <button type="button" class="filter-pill" data-platform="chatgpt">ChatGPT</button>
+        <button type="button" class="filter-pill" data-platform="claude">Claude</button>
+        <button type="button" class="filter-pill" data-platform="gemini">Gemini</button>
+      </div>
+
+      <div id="savedChatsList" class="saved-list"></div>
+    </section>
+
+    <!-- PRO UPGRADE & CREEM LICENSE MODAL -->
+    <div id="proModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+      <div class="modal-backdrop" id="proModalBackdrop"></div>
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="proModalTitle" class="modal-title">ChatVault Pro</h2>
+            <p class="modal-sub">One-time / Pro license via Creem · 100% local privacy</p>
+          </div>
+          <button type="button" id="closeProModal" class="icon-close" aria-label="Close">✕</button>
+        </div>
+
+        <div id="proBenefitsBox" class="pro-benefits">
+          <ul>
+            <li><strong>Print-Ready Styled PDF</strong> with custom headers, themes &amp; syntax blocks</li>
+            <li><strong>Self-Contained Styled HTML</strong> offline web archives with dark/light mode</li>
+            <li><strong>Obsidian Markdown</strong> with YAML frontmatter, tags &amp; callouts</li>
+            <li><strong>Unlimited Folders, Tags &amp; Full-Text Local Search</strong> across saved chats</li>
+          </ul>
+          <a id="creemCheckoutLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+            Upgrade to ChatVault Pro ↗
+          </a>
+        </div>
+
+        <div id="activeLicenseBox" class="active-license hidden">
+          <div class="license-status-row">
+            <span class="status-dot"></span>
+            <strong id="activeLicenseStatus">Pro Active</strong>
+          </div>
+          <div class="license-meta" id="activeLicenseMeta"></div>
+          <div class="license-actions">
+            <button type="button" id="revalidateLicenseBtn" class="btn btn-ghost btn-sm">Re-verify</button>
+            <button type="button" id="deactivateLicenseBtn" class="btn btn-danger btn-sm">Deactivate</button>
+          </div>
+        </div>
+
+        <div id="licenseFormBox" class="license-form">
+          <label for="licenseKeyInput" class="field-label">Have a Creem License Key?</label>
+          <div class="license-input-row">
+            <input
+              type="text"
+              id="licenseKeyInput"
+              class="input"
+              placeholder="Paste your license key..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" id="activateLicenseBtn" class="btn btn-primary">Activate</button>
+          </div>
+          <div id="licenseFeedback" class="license-feedback"></div>
+          <div id="devKeyHelper" class="dev-key-box hidden">
+            <span>Local dev test key:</span>
+            <code id="devKeyCode">DEV-PRO-TEST-2026</code>
+            <button type="button" id="fillDevKeyBtn" class="link-btn">Use key</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/popup/popup.ts"></script>
+</body>
+</html>
