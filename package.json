@@ -1,6 +1,6 @@
 {
   "name": "ai-chat-exporter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ChatVault — Local-first AI Chat Exporter & Organizer for ChatGPT, Claude, and Gemini (Chrome Extension MV3)",
   "private": true,
   "type": "module",

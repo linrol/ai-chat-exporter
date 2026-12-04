@@ -15,7 +15,7 @@ import type { ExportFormatMeta } from './types';
  */
 export const APP_CONFIG = {
   APP_NAME: 'ChatVault',
-  VERSION: '1.0.0',
+  VERSION: '1.0.1',
   HOMEPAGE_URL: 'https://linrol.github.io/ai-chat-exporter/',
   PRIVACY_POLICY_URL: 'https://linrol.github.io/ai-chat-exporter/privacy.html',
 

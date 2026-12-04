@@ -98,6 +98,71 @@ describe('Platform Adapters', () => {
     expect(chatgptAdapter.matches('https://chatgpt.com/c/12345678')).toBe(true);
     const conv = await extractConversationFromDocument(document, 'https://chatgpt.com/c/12345678');
     expect(conv.platform).toBe('chatgpt');
+    expect(conv.turns).toHaveLength(2);
+  });
+
+  it('extracts 2026 ChatGPT App Shell DOM ([data-user-message-bubble] & [data-response-body])', async () => {
+    document.title = 'ChatGPT';
+    document.body.innerHTML = `
+      <main>
+        <div data-app-shell-page-header="true">Fix Swift CGEvent Copy</div>
+        <div data-rail-chat-transcript="true">
+          <div data-virtualized-turn="" data-turn-key="turn-1">
+            <h4 data-conversation-role="user">你说：</h4>
+            <div data-user-message-bubble="true" data-user-message-has-prompt="true">
+              <div class="whitespace-pre-wrap">How do I fix simulateCmdC()?</div>
+              <button data-markdown-copy="exclude">Copy</button>
+            </div>
+            <div data-chatgpt-assistant-response="">
+              <h4 data-conversation-role="assistant">ChatGPT 说：</h4>
+              <div data-response-body="resp-1">
+                <div data-markdown-text-style="assistant-message">
+                  <div data-markdown-copy="contents">
+                    <div data-dil-response="">
+                      <p>Use <strong>CGEventSource</strong> with <code>.combinedSessionState</code>.</p>
+                      <pre><code>let src = CGEventSource(stateID: .combinedSessionState)</code></pre>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    `;
+
+    const quick = chatgptAdapter.getQuickInfo(document, 'https://chatgpt.com/c/6adf4dfd');
+    expect(quick.title).toBe('Fix Swift CGEvent Copy');
+    expect(quick.turnCount).toBe(2);
+
+    const conv = await extractConversationFromDocument(document, 'https://chatgpt.com/c/6adf4dfd');
+    expect(conv.platform).toBe('chatgpt');
+    expect(conv.title).toBe('Fix Swift CGEvent Copy');
+    expect(conv.turns).toHaveLength(2);
+    expect(conv.turns[0].role).toBe('user');
+    expect(conv.turns[0].markdown).toContain('How do I fix simulateCmdC()?');
+    expect(conv.turns[0].markdown).not.toContain('Copy');
+    expect(conv.turns[1].role).toBe('assistant');
+    expect(conv.turns[1].markdown).toContain('Use **CGEventSource** with `.combinedSessionState`.');
+    expect(conv.turns[1].markdown).toContain('let src = CGEventSource(stateID: .combinedSessionState)');
+  });
+
+  it('extracts classic ChatGPT metadata fields', async () => {
+    document.title = 'Build Chrome Extension | ChatGPT';
+    document.body.innerHTML = `
+      <main>
+        <div data-message-author-role="user" data-message-id="m1">
+          <div class="whitespace-pre-wrap">How do I build MV3?</div>
+        </div>
+        <div data-message-author-role="assistant" data-message-id="m2" data-message-model-slug="gpt-4o">
+          <div class="markdown">
+            <p>Start with <strong>manifest.json</strong>.</p>
+            <pre><code class="language-json">{"manifest_version": 3}</code></pre>
+          </div>
+        </div>
+      </main>
+    `;
+    const conv = await extractConversationFromDocument(document, 'https://chatgpt.com/c/12345678');
     expect(conv.title).toBe('Build Chrome Extension');
     expect(conv.id).toBe('chatgpt:12345678');
     expect(conv.turns).toHaveLength(2);
