@@ -2,8 +2,9 @@
 
 **ChatVault** is a 100% local-first Chrome Extension (Manifest V3) for **ChatGPT**, **Claude**, and **Gemini**. Export any AI conversation cleanly—preserving code blocks with language tags, GFM tables, headings, nested lists, and LaTeX math—and organize your saved chats locally with folders, tags, and offline full-text search.
 
-- **Homepage:** `https://export.linrol.eu.org`
-- **Privacy Policy:** `https://export.linrol.eu.org/privacy`
+- **Chrome Web Store:** [Install ChatVault on Chrome Web Store](https://chromewebstore.google.com/detail/caipjnojbjjfclhojlklgmjbemcailob) (works on Chrome, Edge, Brave, Arc)
+- **Homepage:** `https://linrol.github.io/ai-chat-exporter/`
+- **Privacy Policy:** `https://linrol.github.io/ai-chat-exporter/privacy.html`
 - **Architecture:** Zero backend, zero chat cloud uploads. All exports & saved libraries live in `chrome.storage.local`.
 
 ---
